@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>allmart - فروشگاه آنلاین</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            transform: translateY(-1px);
+        }
+        
+        .floating-shape {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .animate-bounce-slow {
+            animation: bounce-slow 3s infinite;
+        }
+        
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .category-card:hover {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+        }
+        
+        .floating-category-object {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 4rem;
+            z-index: 1000;
+            animation: float-category 3s ease-in-out infinite;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .floating-category-object.show {
+            opacity: 1;
+        }
+        
+        @keyframes float-category {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg border-b-4 border-blue-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="bg-white px-4 py-2 rounded-lg shadow-md">
+                            <div class="text-2xl font-bold text-blue-600">all</div>
+                            <div class="text-sm font-semibold text-blue-600 -mt-1">supermarket</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <select id="languageSelect" class="bg-blue-50 border border-blue-300 text-blue-900 text-sm rounded-lg px-3 py-2">
+                        <option value="fa">فارسی</option>
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                    <button id="loginBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                        ورود / ثبت نام
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Category Object -->
+    <div id="floatingObject" class="floating-category-object"></div>
+
+    <!-- Main Content -->
+    <div id="mainPage" class="fade-in">
+        <!-- Hero Section -->
+        <div class="bg-gradient-to-br from-purple-600 via-blue-600 to-indigo-800 text-white py-20 relative overflow-hidden">
+            <!-- Animated Background Elements -->
+            <div class="absolute inset-0">
+                <div class="floating-shape absolute top-10 left-10 w-20 h-20 bg-white bg-opacity-10 rounded-full"></div>
+                <div class="floating-shape absolute top-32 right-20 w-16 h-16 bg-yellow-300 bg-opacity-20 rounded-full" style="animation-delay: 1s;"></div>
+                <div class="floating-shape absolute bottom-20 left-1/4 w-12 h-12 bg-pink-300 bg-opacity-20 rounded-full" style="animation-delay: 2s;"></div>
+                <div class="floating-shape absolute bottom-32 right-1/3 w-24 h-24 bg-green-300 bg-opacity-10 rounded-full" style="animation-delay: 0.5s;"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+                <div class="animate-bounce-slow mb-6">
+                    <span class="text-8xl">🎉</span>
+                </div>
+                <h2 class="text-5xl font-bold mb-6 animate-pulse">به allmart خوش آمدید</h2>
+                <p class="text-2xl mb-8 text-blue-100">محلی برای خرید و فروش محصولات با کیفیت</p>
+                
+                <!-- Interactive Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-6 hover:bg-opacity-30 transition-all duration-300 transform hover:scale-105">
+                        <div class="text-3xl mb-2">👥</div>
+                        <div class="text-2xl font-bold" id="userCount">8</div>
+                        <div class="text-sm text-blue-100">کاربران فعال</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-6 hover:bg-opacity-30 transition-all duration-300 transform hover:scale-105">
+                        <div class="text-3xl mb-2">📦</div>
+                        <div class="text-2xl font-bold" id="productCount">0</div>
+                        <div class="text-sm text-blue-100">محصولات موجود</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-6 hover:bg-opacity-30 transition-all duration-300 transform hover:scale-105">
+                        <div class="text-3xl mb-2">⭐</div>
+                        <div class="text-2xl font-bold">4.9</div>
+                        <div class="text-sm text-blue-100">رضایت مشتریان</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button id="sellBtn" class="btn-primary text-white px-10 py-4 rounded-full text-xl font-bold transform hover:scale-110 transition-all duration-300 shadow-2xl">
+                        🚀 شروع فروش کنید
+                    </button>
+                    <button id="exploreBtn" class="bg-white bg-opacity-20 backdrop-blur-sm text-white px-10 py-4 rounded-full text-xl font-bold border-2 border-white hover:bg-white hover:text-blue-600 transition-all duration-300 transform hover:scale-110">
+                        🔍 کاوش محصولات
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Categories Section -->
+        <div class="bg-gray-50 py-16">
+            <div class="max-w-7xl mx-auto px-4">
+                <h3 class="text-4xl font-bold text-center mb-12 text-gray-800">دسته‌بندی‌های محبوب</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-6">
+                    <div class="category-card bg-white rounded-2xl p-6 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" data-category="electronics" data-float="💻📱">
+                        <div class="text-2xl mb-3">💻📱</div>
+                        <div class="font-semibold text-gray-700">الکترونیک</div>
+                    </div>
+                    <div class="category-card bg-white rounded-2xl p-6 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" data-category="clothing" data-float="👕">
+                        <div class="text-4xl mb-3">👕</div>
+                        <div class="font-semibold text-gray-700">پوشاک</div>
+                    </div>
+                    <div class="category-card bg-white rounded-2xl p-6 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" data-category="home" data-float="🏠">
+                        <div class="text-4xl mb-3">🏠</div>
+                        <div class="font-semibold text-gray-700">خانه</div>
+                    </div>
+                    <div class="category-card bg-white rounded-2xl p-6 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" data-category="books" data-float="📚">
+                        <div class="text-4xl mb-3">📚</div>
+                        <div class="font-semibold text-gray-700">کتاب</div>
+                    </div>
+                    <div class="category-card bg-white rounded-2xl p-6 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" data-category="sports" data-float="⚽">
+                        <div class="text-2xl mb-3">🔵⚽🏀</div>
+                        <div class="font-semibold text-gray-700">ورزش</div>
+                    </div>
+                    <div class="category-card bg-white rounded-2xl p-6 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" data-category="beauty" data-float="💄">
+                        <div class="text-4xl mb-3">💄</div>
+                        <div class="font-semibold text-gray-700">زیبایی</div>
+                    </div>
+                    <div class="category-card bg-white rounded-2xl p-6 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" data-category="entertainment" data-float="🎮">
+                        <div class="text-2xl mb-3">🎮🕹️</div>
+                        <div class="font-semibold text-gray-700">سرگرمی</div>
+                    </div>
+                    <div class="category-card bg-white rounded-2xl p-6 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" data-category="flights" data-float="✈️">
+                        <div class="text-4xl mb-3">✈️</div>
+                        <div class="font-semibold text-gray-700">بلیط هواپیما</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Special Offers Banner -->
+        <div class="bg-gradient-to-r from-orange-400 to-pink-500 py-12">
+            <div class="max-w-7xl mx-auto px-4 text-center text-white">
+                <div class="animate-pulse text-6xl mb-4">🔥</div>
+                <h3 class="text-3xl font-bold mb-4">پیشنهادات ویژه امروز!</h3>
+                <p class="text-xl mb-6">تا ۵۰٪ تخفیف روی محصولات منتخب</p>
+                <div class="inline-flex items-center bg-white text-orange-500 px-6 py-3 rounded-full font-bold text-lg">
+                    <span class="animate-bounce ml-2">⏰</span>
+                    <span id="countdown">23:45:12</span>
+                    <span class="mr-2">باقی مانده</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">محصولات ویژه</h3>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <!-- Search and Filter Bar -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                <div class="flex flex-col md:flex-row gap-4 items-center">
+                    <div class="flex-1 relative">
+                        <input type="text" id="searchInput" placeholder="جستجو در محصولات..." class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <span class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl">🔍</span>
+                    </div>
+                    <select id="categoryFilter" class="px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">همه دسته‌ها</option>
+                        <option value="electronics">الکترونیک</option>
+                        <option value="clothing">پوشاک</option>
+                        <option value="home">خانه</option>
+                        <option value="books">کتاب</option>
+                        <option value="sports">ورزش</option>
+                        <option value="beauty">زیبایی</option>
+                    </select>
+                    <select id="sortFilter" class="px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="newest">جدیدترین</option>
+                        <option value="price-low">ارزان‌ترین</option>
+                        <option value="price-high">گران‌ترین</option>
+                        <option value="popular">محبوب‌ترین</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products will appear here when approved -->
+                <div class="col-span-full text-center py-20">
+                    <div class="animate-bounce text-8xl mb-6">🛍️</div>
+                    <h4 class="text-3xl font-bold text-gray-600 mb-4">هنوز محصولی ثبت نشده است</h4>
+                    <p class="text-xl text-gray-500 mb-8">اولین فروشنده باشید و محصول خود را ثبت کنید!</p>
+                    <button id="firstSellerBtn" class="bg-gradient-to-r from-green-500 to-blue-500 text-white px-8 py-4 rounded-full text-lg font-bold hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                        🎯 اولین فروشنده باشید
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div class="bg-blue-50 py-16">
+            <div class="max-w-7xl mx-auto px-4">
+                <h3 class="text-3xl font-bold text-center mb-12 text-gray-800">چرا بازارچه آنلاین؟</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">🛡️</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">خرید امن</h4>
+                        <p class="text-gray-600">تمام پرداخت‌ها با بالاترین استانداردهای امنیتی محافظت می‌شوند</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">🚚</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">ارسال سریع</h4>
+                        <p class="text-gray-600">ارسال رایگان برای خریدهای بالای ۵۰۰ هزار تومان</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">🎯</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">کیفیت تضمینی</h4>
+                        <p class="text-gray-600">تمام محصولات قبل از فروش بررسی و تایید می‌شوند</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4 fade-in">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">ثبت نام / ورود</h3>
+            <form id="registrationForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">نام کاربری</label>
+                    <input type="text" id="username" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">ایمیل</label>
+                    <input type="email" id="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">رمز عبور</label>
+                    <input type="password" id="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">آدرس منزل</label>
+                    <textarea id="homeAddress" rows="3" placeholder="استان، شهر، محله، خیابان، پلاک..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required></textarea>
+                    <p class="text-xs text-gray-500 mt-1">آدرس کامل برای ارسال محصولات مورد نیاز است</p>
+                </div>
+                <div class="flex justify-between">
+                    <button type="button" id="closeModal" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                        انصراف
+                    </button>
+                    <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">
+                        ثبت نام
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sell Product Modal -->
+    <div id="sellModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-lg w-full mx-4 fade-in max-h-[90vh] overflow-y-auto">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">فروش محصول</h3>
+            
+            <!-- Security Notice -->
+            <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                <div class="flex items-center mb-2">
+                    <span class="text-2xl ml-2">🛡️</span>
+                    <span class="font-semibold text-red-800">تایید هویت فروشنده</span>
+                </div>
+                <p class="text-sm text-red-600">برای جلوگیری از کلاهبرداری، تمام فروشندگان باید هویت خود را تایید کنند</p>
+            </div>
+
+            <form id="sellForm">
+                <!-- Identity Verification Section -->
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                    <h4 class="font-semibold text-blue-800 mb-4">مرحله ۱: تایید هویت</h4>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">نام و نام خانوادگی (طبق کارت ملی)</label>
+                        <input type="text" id="fullName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">کد ملی</label>
+                        <input type="text" id="nationalId" maxlength="10" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        <p class="text-xs text-gray-500 mt-1">کد ملی شما محرمانه باقی می‌ماند</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">شماره تلفن همراه</label>
+                        <input type="tel" id="phoneNumber" placeholder="09123456789" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <button type="button" id="sendVerificationCode" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">
+                            ارسال کد تایید
+                        </button>
+                    </div>
+                    
+                    <div id="verificationSection" class="hidden mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">کد تایید پیامکی</label>
+                        <input type="text" id="verificationCode" maxlength="6" placeholder="123456" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                        <p class="text-xs text-green-600 mt-1">کد تایید به شماره شما ارسال شد</p>
+                    </div>
+                </div>
+
+                <!-- Anti-Bot Verification -->
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                    <h4 class="font-semibold text-yellow-800 mb-4">مرحله ۲: تایید انسان بودن</h4>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">لطفا عبارت زیر را بنویسید:</label>
+                        <div class="bg-gray-100 p-3 rounded-lg mb-2 text-center font-mono text-lg" id="captchaText">
+                            <!-- Captcha will be generated here -->
+                        </div>
+                        <input type="text" id="captchaInput" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        <button type="button" id="refreshCaptcha" class="text-blue-600 text-sm mt-1">🔄 تولید کد جدید</button>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">سوال امنیتی: ۵ + ۳ = ؟</label>
+                        <input type="number" id="mathQuestion" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                </div>
+
+                <!-- Product Information Section -->
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+                    <h4 class="font-semibold text-gray-800 mb-4">مرحله ۳: اطلاعات محصول</h4>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">نام محصول</label>
+                        <input type="text" id="productName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">قیمت (تومان)</label>
+                        <input type="number" id="productPrice" min="1000" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        <p class="text-xs text-gray-500 mt-1">حداقل قیمت: ۱۰۰۰ تومان</p>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">دسته‌بندی محصول</label>
+                        <select id="productCategory" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                            <option value="">انتخاب کنید</option>
+                            <option value="electronics">الکترونیک</option>
+                            <option value="clothing">پوشاک</option>
+                            <option value="home">خانه و آشپزخانه</option>
+                            <option value="books">کتاب</option>
+                            <option value="sports">ورزش</option>
+                            <option value="beauty">زیبایی و بهداشت</option>
+                            <option value="other">سایر</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">توضیحات محصول (حداقل ۵۰ کلمه)</label>
+                        <textarea id="productDescription" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required></textarea>
+                        <p class="text-xs text-gray-500 mt-1" id="wordCount">تعداد کلمات: ۰</p>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">تصاویر محصول (حداقل ۲ تصویر)</label>
+                        <input type="file" id="productImages" accept="image/*" multiple class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        <div id="imagePreview" class="mt-2 hidden grid grid-cols-2 gap-2">
+                            <!-- Images will be shown here -->
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">حداکثر ۵ تصویر، هر کدام کمتر از ۲ مگابایت</p>
+                    </div>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="mb-6">
+                    <label class="flex items-start">
+                        <input type="checkbox" id="agreeTerms" class="mt-1 ml-2" required>
+                        <span class="text-sm text-gray-700">
+                            با <a href="#" class="text-blue-600 underline">قوانین و مقررات</a> سایت موافقم و تعهد می‌دهم که محصولات اصل و قانونی عرضه کنم. در صورت تخلف، حساب کاربری من مسدود خواهد شد.
+                        </span>
+                    </label>
+                </div>
+
+                <div class="flex justify-between">
+                    <button type="button" id="closeSellModal" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                        انصراف
+                    </button>
+                    <button type="submit" id="submitProduct" class="btn-primary text-white px-6 py-2 rounded-lg" disabled>
+                        ارسال برای تایید
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4 fade-in">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">پرداخت امن</h3>
+            <div id="paymentDetails" class="mb-6">
+                <!-- Payment details will be inserted here -->
+            </div>
+            <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                <div class="flex items-center mb-2">
+                    <span class="text-2xl ml-2">🔒</span>
+                    <span class="font-semibold text-blue-800">پرداخت امن با درگاه بانک ملی</span>
+                </div>
+                <p class="text-sm text-blue-600">تمامی اطلاعات شما با رمزنگاری SSL محافظت می‌شود</p>
+            </div>
+            <form id="paymentForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">شماره کارت</label>
+                    <input type="text" id="cardNumber" placeholder="1234-5678-9012-3456" maxlength="19" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">تاریخ انقضا</label>
+                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">CVV2</label>
+                        <input type="text" id="cvv" placeholder="123" maxlength="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">رمز دوم (اختیاری)</label>
+                    <input type="password" id="secondPassword" placeholder="رمز دوم کارت" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                </div>
+                <div class="flex justify-between">
+                    <button type="button" id="closePaymentModal" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                        انصراف
+                    </button>
+                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition-colors">
+                        پرداخت
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg hidden z-50">
+        <span id="successText"></span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-800 text-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h4 class="text-xl font-bold mb-4">allmart</h4>
+            <p class="text-blue-200">پلتفرم امن و قابل اعتماد برای خرید و فروش</p>
+            <div class="mt-4 text-sm text-blue-300">
+                <p>تمامی محصولات قبل از نمایش بررسی می‌شوند</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language translations
+        const translations = {
+            fa: {
+                title: "allmart",
+                welcome: "به allmart خوش آمدید",
+                subtitle: "محلی برای خرید و فروش محصولات با کیفیت",
+                startSelling: "شروع فروش کنید",
+                featuredProducts: "محصولات ویژه",
+                contactSeller: "تماس با فروشنده",
+                loginRegister: "ورود / ثبت نام",
+                sellProduct: "فروش محصول"
+            },
+            en: {
+                title: "allmart",
+                welcome: "Welcome to allmart",
+                subtitle: "A place to buy and sell quality products",
+                startSelling: "Start Selling",
+                featuredProducts: "Featured Products",
+                contactSeller: "Contact Seller",
+                loginRegister: "Login / Register",
+                sellProduct: "Sell Product"
+            },
+            ar: {
+                title: "allmart",
+                welcome: "مرحباً بكم في allmart",
+                subtitle: "مكان لشراء وبيع المنتجات عالية الجودة",
+                startSelling: "ابدأ البيع",
+                featuredProducts: "المنتجات المميزة",
+                contactSeller: "اتصل بالبائع",
+                loginRegister: "تسجيل الدخول / التسجيل",
+                sellProduct: "بيع المنتج"
+            }
+        };
+
+        let currentUser = null;
+        let pendingProducts = [];
+        let approvedProducts = [];
+        let currentPayment = null;
+        let totalUsers = 8; // Starting with realistic count
+
+        // Language switching
+        document.getElementById('languageSelect').addEventListener('change', function(e) {
+            const lang = e.target.value;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' || lang === 'fa' ? 'rtl' : 'ltr';
+            updateLanguage(lang);
+        });
+
+        function updateLanguage(lang) {
+            const t = translations[lang];
+            document.querySelector('.bg-white.px-4.py-2 .text-2xl').textContent = 'all';
+            document.querySelector('.bg-white.px-4.py-2 .text-sm').textContent = 'supermarket';
+            document.querySelector('.text-4xl').textContent = t.welcome;
+            document.querySelector('.text-xl.mb-8').textContent = t.subtitle;
+            document.getElementById('sellBtn').textContent = t.startSelling;
+            document.querySelector('.text-3xl.font-bold').textContent = t.featuredProducts;
+            document.getElementById('loginBtn').textContent = t.loginRegister;
+            
+            // Update contact buttons
+            document.querySelectorAll('.bg-blue-600.hover\\:bg-blue-700').forEach(btn => {
+                if (btn.textContent.includes('تماس') || btn.textContent.includes('Contact') || btn.textContent.includes('اتصل')) {
+                    btn.textContent = t.contactSeller;
+                }
+            });
+        }
+
+        // Modal controls
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            document.getElementById('registrationModal').classList.remove('hidden');
+            document.getElementById('registrationModal').classList.add('flex');
+        });
+
+        document.getElementById('sellBtn').addEventListener('click', function() {
+            if (!currentUser) {
+                showSuccess('لطفا ابتدا وارد حساب کاربری خود شوید');
+                document.getElementById('registrationModal').classList.remove('hidden');
+                document.getElementById('registrationModal').classList.add('flex');
+                return;
+            }
+            document.getElementById('sellModal').classList.remove('hidden');
+            document.getElementById('sellModal').classList.add('flex');
+        });
+
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('registrationModal').classList.add('hidden');
+            document.getElementById('registrationModal').classList.remove('flex');
+        });
+
+        document.getElementById('closeSellModal').addEventListener('click', function() {
+            document.getElementById('sellModal').classList.add('hidden');
+            document.getElementById('sellModal').classList.remove('flex');
+        });
+
+        document.getElementById('closePaymentModal').addEventListener('click', function() {
+            document.getElementById('paymentModal').classList.add('hidden');
+            document.getElementById('paymentModal').classList.remove('flex');
+        });
+
+        // Registration form
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const homeAddress = document.getElementById('homeAddress').value;
+
+            if (homeAddress.trim().length < 20) {
+                showSuccess('لطفا آدرس کامل خود را وارد کنید');
+                return;
+            }
+
+            // Simulate user registration
+            currentUser = {
+                username: username,
+                email: email,
+                homeAddress: homeAddress,
+                id: Date.now()
+            };
+
+            document.getElementById('loginBtn').textContent = `سلام ${username}`;
+            document.getElementById('registrationModal').classList.add('hidden');
+            document.getElementById('registrationModal').classList.remove('flex');
+            showSuccess('ثبت نام با موفقیت انجام شد!');
+            
+            // Update user count
+            totalUsers++;
+            document.getElementById('userCount').textContent = totalUsers.toLocaleString('fa-IR');
+            
+            // Reset form
+            document.getElementById('registrationForm').reset();
+        });
+
+        // Card number formatting
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join('-') || value;
+            if (formattedValue !== e.target.value) {
+                e.target.value = formattedValue;
+            }
+        });
+
+        // Expiry date formatting
+        document.getElementById('expiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // CVV formatting
+        document.getElementById('cvv').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // Security verification variables
+        let currentCaptcha = '';
+        let isPhoneVerified = false;
+        let isIdentityVerified = false;
+        let isCaptchaVerified = false;
+
+        // Generate captcha
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            currentCaptcha = '';
+            for (let i = 0; i < 6; i++) {
+                currentCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('captchaText').textContent = currentCaptcha;
+        }
+
+        // Initialize captcha on modal open
+        document.getElementById('sellBtn').addEventListener('click', function() {
+            if (!currentUser) {
+                showSuccess('لطفا ابتدا وارد حساب کاربری خود شوید');
+                document.getElementById('registrationModal').classList.remove('hidden');
+                document.getElementById('registrationModal').classList.add('flex');
+                return;
+            }
+            generateCaptcha();
+            document.getElementById('sellModal').classList.remove('hidden');
+            document.getElementById('sellModal').classList.add('flex');
+        });
+
+        // Refresh captcha
+        document.getElementById('refreshCaptcha').addEventListener('click', generateCaptcha);
+
+        // Phone verification
+        document.getElementById('sendVerificationCode').addEventListener('click', function() {
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const nationalId = document.getElementById('nationalId').value;
+            const fullName = document.getElementById('fullName').value;
+
+            if (!phoneNumber || !nationalId || !fullName) {
+                showSuccess('لطفا تمام فیلدهای هویتی را پر کنید');
+                return;
+            }
+
+            if (phoneNumber.length !== 11 || !phoneNumber.startsWith('09')) {
+                showSuccess('شماره تلفن معتبر نیست');
+                return;
+            }
+
+            if (nationalId.length !== 10) {
+                showSuccess('کد ملی باید ۱۰ رقم باشد');
+                return;
+            }
+
+            // Simulate sending verification code
+            document.getElementById('verificationSection').classList.remove('hidden');
+            showSuccess('کد تایید ارسال شد');
+            
+            // Auto-fill verification code for demo (in real app, user enters received code)
+            setTimeout(() => {
+                document.getElementById('verificationCode').value = '123456';
+                isPhoneVerified = true;
+                checkFormCompletion();
+            }, 2000);
+        });
+
+        // Verification code validation
+        document.getElementById('verificationCode').addEventListener('input', function() {
+            if (this.value === '123456') {
+                isPhoneVerified = true;
+                this.style.borderColor = '#10b981';
+                checkFormCompletion();
+            }
+        });
+
+        // Captcha validation
+        document.getElementById('captchaInput').addEventListener('input', function() {
+            if (this.value.toUpperCase() === currentCaptcha) {
+                isCaptchaVerified = true;
+                this.style.borderColor = '#10b981';
+                checkFormCompletion();
+            } else {
+                isCaptchaVerified = false;
+                this.style.borderColor = '#ef4444';
+            }
+        });
+
+        // Math question validation
+        document.getElementById('mathQuestion').addEventListener('input', function() {
+            if (parseInt(this.value) === 8) {
+                this.style.borderColor = '#10b981';
+            } else {
+                this.style.borderColor = '#ef4444';
+            }
+        });
+
+        // Word count for description
+        document.getElementById('productDescription').addEventListener('input', function() {
+            const words = this.value.trim().split(/\s+/).filter(word => word.length > 0);
+            document.getElementById('wordCount').textContent = `تعداد کلمات: ${words.length}`;
+            
+            if (words.length >= 50) {
+                this.style.borderColor = '#10b981';
+            } else {
+                this.style.borderColor = '#ef4444';
+            }
+        });
+
+        // Multiple image preview
+        document.getElementById('productImages').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            const preview = document.getElementById('imagePreview');
+            
+            if (files.length < 2) {
+                showSuccess('لطفا حداقل ۲ تصویر انتخاب کنید');
+                return;
+            }
+
+            if (files.length > 5) {
+                showSuccess('حداکثر ۵ تصویر مجاز است');
+                return;
+            }
+
+            // Check file sizes
+            for (let file of files) {
+                if (file.size > 2 * 1024 * 1024) {
+                    showSuccess('حجم هر تصویر باید کمتر از ۲ مگابایت باشد');
+                    return;
+                }
+            }
+
+            preview.innerHTML = '';
+            preview.classList.remove('hidden');
+
+            files.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'w-full h-24 object-cover rounded-lg';
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        // Check form completion
+        function checkFormCompletion() {
+            const submitBtn = document.getElementById('submitProduct');
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+            const mathAnswer = parseInt(document.getElementById('mathQuestion').value) === 8;
+            const hasEnoughWords = document.getElementById('productDescription').value.trim().split(/\s+/).filter(word => word.length > 0).length >= 50;
+            const hasEnoughImages = document.getElementById('productImages').files.length >= 2;
+            const hasCategory = document.getElementById('productCategory').value !== '';
+            const hasProductName = document.getElementById('productName').value.trim() !== '';
+            const hasPrice = document.getElementById('productPrice').value >= 1000;
+
+            if (isPhoneVerified && isCaptchaVerified && mathAnswer && hasEnoughWords && 
+                hasEnoughImages && hasCategory && hasProductName && hasPrice && agreeTerms) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50');
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-50');
+            }
+        }
+
+        // Add event listeners for form completion check
+        document.getElementById('agreeTerms').addEventListener('change', checkFormCompletion);
+        document.getElementById('productCategory').addEventListener('change', checkFormCompletion);
+        document.getElementById('productName').addEventListener('input', checkFormCompletion);
+        document.getElementById('productPrice').addEventListener('input', checkFormCompletion);
+
+        // Sell form
+        document.getElementById('sellForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Final security checks
+            if (!isPhoneVerified) {
+                showSuccess('لطفا شماره تلفن خود را تایید کنید');
+                return;
+            }
+
+            if (!isCaptchaVerified) {
+                showSuccess('لطفا کد امنیتی را صحیح وارد کنید');
+                return;
+            }
+
+            if (parseInt(document.getElementById('mathQuestion').value) !== 8) {
+                showSuccess('پاسخ سوال ریاضی اشتباه است');
+                return;
+            }
+
+            const words = document.getElementById('productDescription').value.trim().split(/\s+/).filter(word => word.length > 0);
+            if (words.length < 50) {
+                showSuccess('توضیحات محصول باید حداقل ۵۰ کلمه باشد');
+                return;
+            }
+
+            if (document.getElementById('productImages').files.length < 2) {
+                showSuccess('لطفا حداقل ۲ تصویر آپلود کنید');
+                return;
+            }
+
+            if (!document.getElementById('agreeTerms').checked) {
+                showSuccess('لطفا قوانین و مقررات را بپذیرید');
+                return;
+            }
+
+            // Get first image for display
+            const firstImage = document.getElementById('imagePreview').querySelector('img');
+            
+            const productData = {
+                id: Date.now(),
+                name: document.getElementById('productName').value,
+                price: document.getElementById('productPrice').value,
+                description: document.getElementById('productDescription').value,
+                category: document.getElementById('productCategory').value,
+                seller: currentUser.username,
+                sellerId: currentUser.id,
+                image: firstImage ? firstImage.src : '',
+                status: 'pending',
+                submittedAt: new Date().toLocaleDateString('fa-IR'),
+                // Security verification data
+                verificationData: {
+                    fullName: document.getElementById('fullName').value,
+                    nationalId: document.getElementById('nationalId').value,
+                    phoneNumber: document.getElementById('phoneNumber').value,
+                    phoneVerified: isPhoneVerified,
+                    captchaVerified: isCaptchaVerified,
+                    termsAccepted: true,
+                    submissionTime: new Date().toISOString()
+                }
+            };
+
+            pendingProducts.push(productData);
+            
+            document.getElementById('sellModal').classList.add('hidden');
+            document.getElementById('sellModal').classList.remove('flex');
+            showSuccess('محصول شما با موفقیت ثبت شد! پس از بررسی هویت و محصول، در سایت نمایش داده خواهد شد');
+            
+            // Reset form and verification states
+            document.getElementById('sellForm').reset();
+            document.getElementById('imagePreview').classList.add('hidden');
+            document.getElementById('verificationSection').classList.add('hidden');
+            isPhoneVerified = false;
+            isCaptchaVerified = false;
+            document.getElementById('submitProduct').disabled = true;
+            
+            // Simulate enhanced admin approval process (longer time for security review)
+            setTimeout(() => {
+                showSuccess('محصول شما در حال بررسی امنیتی است...');
+                setTimeout(() => {
+                    approveProduct(productData.id);
+                }, 3000);
+            }, 2000);
+        });
+
+        // Simulate admin approval
+        function approveProduct(productId) {
+            const productIndex = pendingProducts.findIndex(p => p.id === productId);
+            if (productIndex !== -1) {
+                const product = pendingProducts[productIndex];
+                product.status = 'approved';
+                approvedProducts.push(product);
+                pendingProducts.splice(productIndex, 1);
+                
+                addProductToGrid(product);
+                showSuccess('محصول شما تایید شد و در سایت نمایش داده می‌شود!');
+            }
+        }
+
+        // Add product to grid
+        function addProductToGrid(product) {
+            const productsGrid = document.getElementById('productsGrid');
+            
+            // Remove empty message if it exists
+            const emptyMessage = productsGrid.querySelector('.col-span-full');
+            if (emptyMessage) {
+                emptyMessage.remove();
+            }
+            
+            // Update product count
+            document.getElementById('productCount').textContent = approvedProducts.length.toLocaleString('fa-IR');
+            
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card bg-white rounded-xl shadow-lg overflow-hidden fade-in';
+            
+            productCard.innerHTML = `
+                <div class="h-48 overflow-hidden">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-2">${product.name}</h4>
+                    <p class="text-gray-600 mb-4">${product.description}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-blue-600">${parseInt(product.price).toLocaleString('fa-IR')} تومان</span>
+                        <button onclick="buyProduct('${product.id}', '${product.name}', '${product.price}', '${product.seller}')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">
+                            خرید امن
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            productsGrid.appendChild(productCard);
+        }
+
+
+
+
+
+
+
+
+
+        // Payment form
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!currentUser) {
+                showSuccess('لطفا ابتدا وارد حساب کاربری خود شوید');
+                return;
+            }
+
+            const cardNumber = document.getElementById('cardNumber').value;
+            const expiry = document.getElementById('expiry').value;
+            const cvv = document.getElementById('cvv').value;
+
+            if (cardNumber.length < 19 || expiry.length < 5 || cvv.length < 3) {
+                showSuccess('لطفا اطلاعات کارت را کامل وارد کنید');
+                return;
+            }
+
+            // Simulate payment processing
+            showSuccess('در حال پردازش پرداخت...');
+            
+            setTimeout(() => {
+                document.getElementById('paymentModal').classList.add('hidden');
+                document.getElementById('paymentModal').classList.remove('flex');
+                showSuccess(`پرداخت با موفقیت انجام شد! محصول "${currentPayment.name}" خریداری شد.`);
+                
+                // Reset payment form
+                document.getElementById('paymentForm').reset();
+                currentPayment = null;
+            }, 2000);
+        });
+
+        // Buy product function
+        function buyProduct(productId, productName, productPrice, sellerName) {
+            if (!currentUser) {
+                showSuccess('لطفا ابتدا وارد حساب کاربری خود شوید');
+                document.getElementById('registrationModal').classList.remove('hidden');
+                document.getElementById('registrationModal').classList.add('flex');
+                return;
+            }
+
+            currentPayment = {
+                id: productId,
+                name: productName,
+                price: productPrice,
+                seller: sellerName
+            };
+
+            // Show payment details
+            document.getElementById('paymentDetails').innerHTML = `
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-2">جزئیات خرید:</h4>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-gray-600">محصول:</span>
+                        <span class="font-medium">${productName}</span>
+                    </div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-gray-600">فروشنده:</span>
+                        <span class="font-medium">${sellerName}</span>
+                    </div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-gray-600">قیمت:</span>
+                        <span class="font-bold text-green-600">${parseInt(productPrice).toLocaleString('fa-IR')} تومان</span>
+                    </div>
+                    <hr class="my-2">
+                    <div class="flex justify-between">
+                        <span class="font-semibold">مبلغ قابل پرداخت:</span>
+                        <span class="font-bold text-lg text-green-600">${parseInt(productPrice).toLocaleString('fa-IR')} تومان</span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('paymentModal').classList.remove('hidden');
+            document.getElementById('paymentModal').classList.add('flex');
+        }
+
+        // Success message
+        function showSuccess(message) {
+            document.getElementById('successText').textContent = message;
+            document.getElementById('successMessage').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('successMessage').classList.add('hidden');
+            }, 4000);
+        }
+
+        // Animated counters
+        function animateCounter(elementId, targetValue) {
+            const element = document.getElementById(elementId);
+            let currentValue = 0;
+            const increment = targetValue / 100;
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= targetValue) {
+                    currentValue = targetValue;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(currentValue).toLocaleString('fa-IR');
+            }, 20);
+        }
+
+        // Start counters when page loads
+        window.addEventListener('load', () => {
+            animateCounter('userCount', 8);
+            animateCounter('productCount', 0);
+        });
+
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+            
+            const diff = tomorrow - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdown').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Explore button functionality
+        document.getElementById('exploreBtn').addEventListener('click', function() {
+            document.getElementById('searchInput').focus();
+            document.getElementById('searchInput').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // First seller button functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.id === 'firstSellerBtn') {
+                document.getElementById('sellBtn').click();
+            }
+        });
+
+        // Category card interactions with floating objects
+        let floatingTimeout;
+        
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const categoryName = this.querySelector('.font-semibold').textContent;
+                const floatingEmoji = this.getAttribute('data-float');
+                
+                // Show floating object
+                const floatingObject = document.getElementById('floatingObject');
+                floatingObject.textContent = floatingEmoji;
+                floatingObject.classList.add('show');
+                
+                // Clear previous timeout
+                if (floatingTimeout) {
+                    clearTimeout(floatingTimeout);
+                }
+                
+                // Hide floating object after 3 seconds
+                floatingTimeout = setTimeout(() => {
+                    floatingObject.classList.remove('show');
+                }, 3000);
+                
+                showSuccess(`جستجو در دسته‌بندی ${categoryName}...`);
+                // In a real app, this would filter products by category
+            });
+        });
+
+
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96b0ffd2168bd3a9',t:'MTc1NDUwOTE1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
